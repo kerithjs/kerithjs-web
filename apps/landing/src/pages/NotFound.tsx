@@ -6,7 +6,7 @@ export default function NotFound() {
   const path = location.pathname || '/404'
 
   return (
-    <main className="relative flex min-h-screen flex-col items-center justify-center bg-void px-24 py-48 selection:bg-paper selection:text-void">
+    <main id="main-content" className="relative flex scroll-mt-header min-h-hero flex-col items-center justify-center bg-void px-24 py-48 selection:bg-paper selection:text-void">
       <div className="w-full max-w-115">
         {/* Status Tag Header */}
         <div className="mb-24 flex items-center justify-between border-b border-graphite pb-12 font-geist-mono text-caption">
@@ -19,7 +19,7 @@ export default function NotFound() {
         {/* Command Box — sharp corners, hairline border, zero shadow */}
         <div className="mb-32 flex items-center justify-between rounded-none border border-graphite bg-carbon px-16 py-12 font-geist-mono text-body-sm">
           <div className="flex items-center gap-8 overflow-hidden">
-            <span className="text-ash">$</span>
+            <span className="text-fog">$</span>
             <span className="text-bone">resolve</span>
             <span className="truncate text-fog">{path}</span>
           </div>

@@ -71,6 +71,9 @@
   --spacing-96: 96px;
   --spacing-128: 128px;
 
+  /* El header mide 56px + 1px de borde; el hero ocupa el resto del viewport */
+  --header-height: 56px;
+
   --radius-none: 0px; /* el diseño usa esquinas rectas en todo */
   --radius-full: 9999px;
   --ease-mechanical: cubic-bezier(0.44, 0, 0.56, 1);
@@ -83,6 +86,16 @@
   &::-webkit-scrollbar {
     display: none;
   }
+}
+
+/* Alto disponible tras el header sticky (svh evita saltos con la barra del navegador) */
+@utility min-h-hero {
+  min-height: calc(100svh - var(--header-height) - 1px);
+}
+
+/* Compensa el header sticky al saltar a una sección con #anchor */
+@utility scroll-mt-header {
+  scroll-margin-top: calc(var(--header-height) + 1px);
 }
 
 /* Grano sutil (cubos, botones y fondo del hero) */
@@ -106,12 +119,27 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 html,
 body {
   min-width: 320px;
   min-height: 100%;
   background-color: var(--color-void);
   color: var(--color-mist);
+}
+
+::selection {
+  background-color: var(--color-orange);
+  color: var(--color-void);
 }
 
 /* Mono: badges, listas de features, botones, "Sign In", código */
